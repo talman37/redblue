@@ -287,11 +287,38 @@
       margin-top: 20px;
       font-family: "NanumMyeongjo";
     }
-    .dm .middle .notice ol {
-      border: 1px solid #000;
+    .dm .middle .notice .documents-box {
       margin: 10px 20px;
-      padding: 5px;
+      border: 1px solid #000;
+    }
+    .dm .middle .notice .documents {
+      width: 100%;
+      border-spacing: 0;
+      border-collapse: collapse;
       font-family:  "NanumBarunGothic";
+    }
+    .dm .middle .notice .documents td {
+      padding: 3px 5px;
+    }
+    .dm .middle .notice .documents-list li {
+      margin: 1px 3px;
+    }
+    .dm .middle .notice .documents-list {
+      vertical-align: middle;
+    }
+    .dm .middle .notice .documents-qr {
+      width: 80px;
+      text-align: center;
+      vertical-align: top;
+    }
+    .dm .middle .notice .documents-qr .qr-title {
+      font-weight: bold;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .dm .middle .notice .documents-qr img {
+      width: 64px;
+      height: 64px;
     }
     .dm .middle .notice ol li {
       margin: 3px;
@@ -411,13 +438,21 @@
 
           <div class="notice">
             <p th:text="${etc}">▣ 준비서류 (구체적인 준비서류는 달라질 수 있습니다)</p>
-            <ol>
-              <li th:text="${etc1}"></li>
-              <li th:text="${etc2}"></li>
-              <li th:text="${etc3}"></li>
-              <li th:text="${etc4}"></li>
-              <li th:text="${etc5}"></li>
-            </ol>
+            <div class="documents-box">
+            <table class="documents" cellpadding="0">
+              <tr>
+                <td class="documents-list">
+                  <ol>
+                    <li th:each="document : ${documents}" th:text="${document}"></li>
+                  </ol>
+                </td>
+                <td class="documents-qr">
+                  <p class="qr-title" th:text="${qrTitle}"></p>
+                  <img th:src="${qrImage}" alt=""/>
+                </td>
+              </tr>
+            </table>
+            </div>
             <ul>
               <li th:text="${etc6}"></li>
               <li th:text="${etc7}"></li>
