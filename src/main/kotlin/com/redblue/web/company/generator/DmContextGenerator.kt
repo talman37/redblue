@@ -3,6 +3,7 @@ package com.redblue.web.company.generator
 import com.redblue.web.company.model.Company
 import com.redblue.web.company.model.Executive
 import com.redblue.web.lawfirm.model.LawFirmUser
+import org.springframework.core.io.ClassPathResource
 import org.springframework.stereotype.Component
 import org.springframework.util.StringUtils
 import org.thymeleaf.context.Context
@@ -126,7 +127,15 @@ class DmContextGenerator {
             this.setVariable("etcContent3", "위 정보는 공개된 법인등기부등본을 기초로 작성된 것이므로, 개인정보를 침해한 사실이 전혀 없음을 밝혀 드립니다.")
             this.setVariable(
                 "content3",
-                "<span class=\"font-other\">담당자 이메일(lawn6616@naver.com) 또는 팩스로 법인등기부등본, 주주명부, 정관 사본을 미리 보내주시면, 보다 신속하고 정확한 상담 및 서류 안내가 가능합니다.</span>"
+                "<p><strong>문의방법 :</strong></p>" +
+                        "<p>⑴ E-mail : <span class=\"email\">Lawn6616@naver.com</span></p>" +
+                        "<p>⑵ <strong>카카오톡 : 우측 QR코드 스캔</strong></p>"
+            )
+            this.setVariable("qrTitle", "채팅QR코드")
+            this.setVariable("qrImage", ClassPathResource("/static/images/lee_qr.jpeg").url.toString())
+            this.setVariable(
+                "content4",
+                "※ 법인등기부등본, 주주명부, 정관 사본을 미리 보내주시면, 보다 신속하고 정확한 상담 및 서류 안내가 가능합니다."
             )
             this.setVariable(
                 "desc",

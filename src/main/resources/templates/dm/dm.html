@@ -95,7 +95,7 @@
 
         .dm .td-bottom {
             vertical-align: bottom;
-            height: 150px;
+            height: 125px;
         }
 
         .dm *,
@@ -220,7 +220,7 @@
         .dm .middle .content > ol > li {
             position: relative;
             counter-increment: list;
-            margin-top: 10px;
+            margin-top: 6px;
             padding-left: 15px;
         }
 
@@ -273,7 +273,7 @@
 
         .dm .middle .table table {
             width: 100%;
-            margin: 10px 0 20px;
+            margin: 8px 0 12px;
             table-layout: fixed;
             border: 1px solid #999;
             border-spacing: 0;
@@ -296,7 +296,7 @@
         .dm .middle .notice {
             position: relative;
             z-index: 1;
-            margin-top: 20px;
+            margin-top: 12px;
             font-family: "NanumMyeongjo";
         }
 
@@ -322,9 +322,55 @@
             margin-top: -1px;
             display: inline-block;
         }
+        .dm .middle .inquiry {
+            width: 100%;
+            border-spacing: 0;
+            border-collapse: collapse;
+        }
+
+        .dm .middle .inquiry td {
+            padding: 0;
+        }
+
+        .dm .middle .inquiry-text {
+            vertical-align: top;
+        }
+
+        .dm .middle .inquiry-text p {
+            line-height: 1.35;
+        }
+
+        .dm .middle .inquiry-text .email {
+            color: #0000ee;
+            text-decoration: underline;
+        }
+
+        .dm .middle .inquiry-qr {
+            width: 80px;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .dm .middle .inquiry-qr .qr-title {
+            font-weight: bold;
+            font-size: 11px;
+            line-height: 1.2;
+        }
+
+        .dm .middle .inquiry-qr img {
+            width: 56px;
+            height: 56px;
+        }
+
+        .dm .middle .inquiry-desc {
+            margin-top: 4px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
         .dm .bottom {
             text-align: center;
-            padding: 0px 30px 30px;
+            padding: 0px 30px 20px;
         }
 
         .dm .bottom .name {
@@ -430,7 +476,16 @@
                             </div>
                         </li>
                         <li>
-                            <strong class="vertical-top" th:utext="${content3}"></strong>
+                            <table class="inquiry" cellpadding="0">
+                                <tr>
+                                    <td class="inquiry-text" th:utext="${content3}"></td>
+                                    <td class="inquiry-qr">
+                                        <p class="qr-title" th:text="${qrTitle}"></p>
+                                        <img th:src="${qrImage}" alt=""/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p class="inquiry-desc" th:text="${content4}"></p>
                         </li>
                     </ol>
                 </div>
